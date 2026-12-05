@@ -1,10 +1,14 @@
 import { Router } from 'express'
+import { pendientes, crear } from '../controllers/diagnosticos.controller.js'
 import { verificarToken } from '../middlewares/auth.middleware.js'
-import { enDesarrollo } from '../utils/respuestas.js'
+import { permitirRoles, ROLES } from '../middlewares/roles.middleware.js'
 
-// Módulo pendiente: ya está montado para completarlo en la siguiente etapa
 const router = Router()
 router.use(verificarToken)
-router.use(enDesarrollo('diagnóstico'))
+
+const puedeDiagnosticar = permitirRoles(ROLES.TEC_DX, ROLES.JEFE, ROLES.ADMIN)
+
+router.get('/pendientes', puedeDiagnosticar, pendientes)
+router.post('/', puedeDiagnosticar, crear)
 
 export default router

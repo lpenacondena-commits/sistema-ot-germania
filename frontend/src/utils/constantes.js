@@ -28,3 +28,10 @@ export const ZONAS_SUGERIDAS = [
   'Parachoques delantero', 'Parachoques trasero', 'Capó', 'Puerta delantera', 'Puerta trasera', 'Guardabarros',
   'Techo', 'Luneta / parabrisas', 'Motor', 'Frenos', 'Suspensión', 'Sistema eléctrico', 'Transmisión',
 ]
+
+export const SEDES = ['Germania Surco', 'Germania San Luis', 'Germania La Molina', 'Germania Ate']
+
+// Quién puede gestionar aseguradoras y registrar sus respuestas (CU05)
+export const ROLES_ASEGURADORAS = ['Asesor de servicio', 'Administrador']
+// Quién puede ver los reportes (CU11)
+export const ROLES_REPORTES = ['Administrador', 'Jefe de taller']

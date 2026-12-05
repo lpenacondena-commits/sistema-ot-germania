@@ -28,10 +28,10 @@ export const repuestosMock = [
 ]
 
 export const aseguradorasMock = [
-  { id: 1, nombre: 'Rímac Seguros' },
-  { id: 2, nombre: 'Pacífico Seguros' },
-  { id: 3, nombre: 'Mapfre Perú' },
-  { id: 4, nombre: 'La Positiva' },
+  { id: 1, nombre: 'Rímac Seguros', ruc: '20000000001', contacto: 'Mesa de siniestros', telefono: '012111111', correo: 'siniestros@rimac.example.com' },
+  { id: 2, nombre: 'Pacífico Seguros', ruc: '20000000002', contacto: 'Atención a talleres', telefono: '012222222', correo: 'talleres@pacifico.example.com' },
+  { id: 3, nombre: 'Mapfre Perú', ruc: '20000000003', contacto: null, telefono: null, correo: null },
+  { id: 4, nombre: 'La Positiva', ruc: '20000000004', contacto: null, telefono: null, correo: null },
 ]
 
 export const vehiculosMock = [
@@ -45,6 +45,9 @@ export const usuariosMock = [
   { usuario: 'asesor1', clave: '1234', nombre: 'Carlos Mendoza', rol: 'Asesor de servicio', local: 'Germania San Luis' },
   { usuario: 'almacen1', clave: '1234', nombre: 'Rosa Torres', rol: 'Almacenero', local: 'Germania San Luis' },
   { usuario: 'admin', clave: '1234', nombre: 'Administrador Sistema', rol: 'Administrador', local: 'Germania San Luis' },
+  { usuario: 'jefe1', clave: '1234', nombre: 'María Salazar', rol: 'Jefe de taller', local: 'Germania San Luis' },
+  { usuario: 'tdx1', clave: '1234', nombre: 'Luis Quispe', rol: 'Técnico de diagnóstico', local: 'Germania San Luis' },
+  { usuario: 'tecnico1', clave: '1234', nombre: 'José Ramos', rol: 'Técnico de reparación', local: 'Germania San Luis' },
 ]
 
 
@@ -93,3 +96,37 @@ export const diagnosticosSinOtMock = [
 
 // Contador de OT terminadas hoy (sube cuando una OT termina todas sus áreas)
 export const hoyMock = { terminadas: 1 }
+
+// Fecha de emisión de cada OT de ejemplo (la usan los reportes)
+const emisiones = { 1: '2026-11-10', 2: '2026-11-12', 3: '2026-11-14', 4: '2026-11-05', 5: '2026-11-03', 6: '2026-11-15', 7: '2026-11-18' }
+ordenesMock.forEach((o) => { o.fechaEmision = emisiones[o.id] })
+
+// ---------- Usuarios (CU10) ----------
+export const rolesMock = [
+  { id: 1, nombre: 'Administrador' }, { id: 2, nombre: 'Asesor de servicio' }, { id: 3, nombre: 'Técnico de diagnóstico' },
+  { id: 4, nombre: 'Jefe de taller' }, { id: 5, nombre: 'Técnico de reparación' }, { id: 6, nombre: 'Almacenero' },
+]
+export const localesMock = [
+  { id: 1, nombre: 'Germania Surco' }, { id: 2, nombre: 'Germania San Luis' }, { id: 3, nombre: 'Germania La Molina' }, { id: 4, nombre: 'Germania Ate' },
+]
+const usuarioAdmin = (id, usuario, nombres, apellidos, dni, idRol, idLocal, estado = 'Activo') => ({
+  id, usuario, nombres, apellidos, nombre: `${nombres} ${apellidos}`, dni, correo: `${usuario}@ejemplo.com`,
+  idRol, rol: rolesMock.find((r) => r.id === idRol).nombre, idLocal, sede: localesMock.find((l) => l.id === idLocal).nombre, estado,
+})
+export const usuariosAdminMock = [
+  usuarioAdmin(1, 'admin', 'Administrador', 'Sistema', '00000000', 1, 2),
+  usuarioAdmin(2, 'asesor1', 'Carlos', 'Mendoza', '10000001', 2, 2),
+  usuarioAdmin(3, 'tdx1', 'Luis', 'Quispe', '10000002', 3, 2),
+  usuarioAdmin(4, 'jefe1', 'María', 'Salazar', '10000003', 4, 2),
+  usuarioAdmin(5, 'tecnico1', 'José', 'Ramos', '10000004', 5, 2),
+  usuarioAdmin(6, 'almacen1', 'Rosa', 'Torres', '10000005', 6, 2),
+  usuarioAdmin(7, 'asesor2', 'Elena', 'Cruz', '10000006', 2, 4, 'Inactivo'),
+]
+
+// ---------- Aprobaciones de aseguradoras (CU05) ----------
+export const aprobacionesMock = [
+  { id: 1, idOt: 2, codigo: 'OT-2026-000002', placa: 'XYZ-789', vehiculo: 'Hyundai H1', aseguradora: 'Rímac Seguros', nroSiniestro: 'SIN-48213', estado: 'Observado', montoSolicitado: 950, montoAprobado: null, fechaEnvio: '2026-11-12', fechaRespuesta: '2026-11-14', observacion: 'Falta la foto del costado derecho' },
+  { id: 2, idOt: 4, codigo: 'OT-2026-000004', placa: 'KLR-789', vehiculo: 'Nissan Sentra', aseguradora: 'Pacífico Seguros', nroSiniestro: 'SIN-45188', estado: 'Aprobado', montoSolicitado: 2400, montoAprobado: 2400, fechaEnvio: '2026-11-06', fechaRespuesta: '2026-11-07', observacion: null },
+  { id: 3, idOt: 7, codigo: 'OT-2026-000007', placa: 'RTY-852', vehiculo: 'Kia Sportage', aseguradora: 'Mapfre Perú', nroSiniestro: 'SIN-47750', estado: 'Aprobado', montoSolicitado: 1950, montoAprobado: 1800, fechaEnvio: '2026-11-18', fechaRespuesta: '2026-11-19', observacion: 'Monto ajustado por la aseguradora' },
+  { id: 4, idOt: 2, codigo: 'OT-2026-000002', placa: 'XYZ-789', vehiculo: 'Hyundai H1', aseguradora: 'Rímac Seguros', nroSiniestro: 'SIN-48213', estado: 'Pendiente', montoSolicitado: 950, montoAprobado: null, fechaEnvio: '2026-11-18', fechaRespuesta: null, observacion: null },
+]

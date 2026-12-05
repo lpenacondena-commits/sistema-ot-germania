@@ -19,6 +19,9 @@ Abrir http://localhost:5173 e iniciar sesión con:
 | asesor1 | 1234 | Asesor de servicio |
 | almacen1 | 1234 | Almacenero |
 | admin | 1234 | Administrador |
+| jefe1 | 1234 | Jefe de taller |
+| tdx1 | 1234 | Técnico de diagnóstico |
+| tecnico1 | 1234 | Técnico de reparación |
 
 El modo demostración usa datos de ejemplo (aparece la etiqueta "Modo demostración" arriba).
 
@@ -36,17 +39,43 @@ El modo demostración usa datos de ejemplo (aparece la etiqueta "Modo demostraci
 | Órdenes de trabajo y detalle (CU08) | Listo | Listo |
 | Recepción de vehículos (CU02) | Listo | Listo |
 | Repuestos (CU07) | Listo | Listo |
-| Diagnóstico (CU03) | Listo (datos de ejemplo) | Pendiente |
-| Generar OT (CU04) | Listo (datos de ejemplo) | Pendiente |
-| Aseguradoras (CU05) | Pendiente | Pendiente |
-| Avances de reparación (CU06) | Listo (datos de ejemplo) | Pendiente |
-| Entrega y cierre de OT (CU09) | Listo (datos de ejemplo) | Pendiente |
-| Usuarios (CU10) | Pendiente | Pendiente |
-| Reportes (CU11) | Pendiente | Pendiente |
+| Diagnóstico (CU03) | Listo | Listo (por probar con SQL Server) |
+| Generar OT (CU04) | Listo | Listo (por probar con SQL Server) |
+| Aseguradoras y aprobaciones (CU05) | Listo | Listo (por probar con SQL Server) |
+| Avances de reparación (CU06) | Listo | Listo (por probar con SQL Server) |
+| Entrega y cierre de OT (CU09) | Listo | Listo (por probar con SQL Server) |
+| Usuarios (CU10) | Listo | Listo (por probar con SQL Server) |
+| Reportes (CU11) | Listo | Listo (por probar con SQL Server) |
 
-Los módulos pendientes ya tienen su pantalla y su ruta ("en desarrollo").
+"Por probar con SQL Server": el código está escrito y sus validaciones y permisos se probaron, pero las consultas SQL todavía no se ejecutaron contra una base real. Al conectar la base, recorre cada módulo y avisa si alguna consulta falla.
 
-Nota: Diagnóstico, Generar OT, Avances y Entrega funcionan en el modo demostración. Para usarlos con la base de datos, falta construir sus endpoints en el backend (`/api/diagnosticos`, `/api/avances`, `POST /api/ordenes`, `/api/ordenes/:id/iniciar-reparacion` y `/api/ordenes/:id/cerrar`).
+## Reglas del sistema
+
+**Quién puede hacer qué (el servidor lo exige con el token de sesión)**
+
+| Acción | Roles permitidos |
+|---|---|
+| Recepción, generar OT, cerrar OT (entrega) | Asesor de servicio, Administrador |
+| Diagnóstico | Técnico de diagnóstico, Jefe de taller, Administrador |
+| Iniciar reparación | Asesor de servicio, Jefe de taller, Administrador |
+| Registrar avances | Técnico de reparación, Jefe de taller, Administrador |
+| Enviar a aprobación, responder y gestionar aseguradoras | Asesor de servicio, Administrador |
+| Usuarios | Solo Administrador |
+| Reportes | Administrador, Jefe de taller |
+| Repuestos | Cualquier usuario con sesión |
+
+**Recorrido de una OT**
+1. Recepción -> Diagnóstico (checklist con hallazgos) -> Generar OT (queda *Emitida* con un avance inicial por cada área sugerida).
+2. OT particular o de flota: *Iniciar reparación* la pasa a *En reparación*.
+3. OT por seguro: *Enviar a aprobación* la pasa a *En aprobación* y crea una solicitud *Pendiente*.
+   - Aprobado: la OT pasa a *En reparación*.
+   - Observado: la OT sigue *En aprobación* y se puede volver a enviar.
+   - Rechazado: la OT queda *Anulada*.
+4. Cada avance se guarda como un registro nuevo; el estado se calcula con el porcentaje (0 = Pendiente, 1-99 = En proceso, 100 = Terminado). Cuando todas las áreas llegan a 100, la OT pasa a *Terminada*.
+5. Entrega y cierre: solo una OT *Terminada* pasa a *Entregada*.
+
+## Qué se agregó en esta etapa
+Ver `CAMBIOS.md`.
 
 ## Recorrido del vehículo (modo demostración)
 Recepción -> Diagnóstico -> Generar OT -> Iniciar reparación -> Avances -> Entrega y cierre.

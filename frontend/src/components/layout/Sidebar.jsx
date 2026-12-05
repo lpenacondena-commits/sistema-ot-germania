@@ -13,8 +13,8 @@ const opciones = [
   { to: '/entrega', texto: 'Entrega de vehículos', icono: 'bi-key-fill' },
   { to: '/repuestos', texto: 'Repuestos', icono: 'bi-box-seam-fill' },
   { to: '/aseguradoras', texto: 'Aseguradoras', icono: 'bi-shield-fill' },
-  { to: '/reportes', texto: 'Reportes', icono: 'bi-graph-up' },
-  { to: '/usuarios', texto: 'Usuarios', icono: 'bi-people-fill' },
+  { to: '/reportes', texto: 'Reportes', icono: 'bi-graph-up', roles: ['Administrador', 'Jefe de taller'] },
+  { to: '/usuarios', texto: 'Usuarios', icono: 'bi-people-fill', roles: ['Administrador'] },
 ]
 
 export default function Sidebar() {
@@ -41,7 +41,7 @@ const iniciales = usuario.nombre.split(' ').map((p) => p[0]).join('').slice(0, 2
       <div className="line"></div>
 
       <nav className="sidebar-menu">
-        {opciones.map((op) => (
+        {opciones.filter((op) => !op.roles || op.roles.includes(usuario.rol)).map((op) => (
           <NavLink key={op.to} to={op.to} className="menu-item">
             <i className={`bi ${op.icono}`}></i>
             <span>{op.texto}</span>

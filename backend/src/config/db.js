@@ -52,4 +52,34 @@ export async function consultar(texto, parametros = {}) {
   return resultado.recordset ?? []
 }
 
+/**
+ * Ejecuta varias consultas como una sola operación: si algo falla, no se guarda nada.
+ * Recibe una función que recibe a su vez una función 'consultar' igual a la normal.
+ *   await transaccion(async (consultarTx) => { ... })
+ */
+export async function transaccion(trabajo, aislamiento = sql.ISOLATION_LEVEL.READ_COMMITTED) {
+  const pool = await getPool()
+  const tx = new sql.Transaction(pool)
+  await tx.begin(aislamiento)
+
+  const consultarTx = async (texto, parametros = {}) => {
+    const peticion = new sql.Request(tx)
+    for (const [nombre, definicion] of Object.entries(parametros)) {
+      if (Array.isArray(definicion)) peticion.input(nombre, definicion[0], definicion[1])
+      else peticion.input(nombre, definicion)
+    }
+    const resultado = await peticion.query(texto)
+    return resultado.recordset ?? []
+  }
+
+  try {
+    const resultado = await trabajo(consultarTx)
+    await tx.commit()
+    return resultado
+  } catch (err) {
+    try { await tx.rollback() } catch { /* la transacción ya se había cerrado */ }
+    throw err
+  }
+}
+
 export { sql }

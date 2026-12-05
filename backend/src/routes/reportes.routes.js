@@ -1,10 +1,12 @@
 import { Router } from 'express'
+import { resumen } from '../controllers/reportes.controller.js'
 import { verificarToken } from '../middlewares/auth.middleware.js'
-import { enDesarrollo } from '../utils/respuestas.js'
+import { permitirRoles, ROLES } from '../middlewares/roles.middleware.js'
 
-// Módulo pendiente: ya está montado para completarlo en la siguiente etapa
 const router = Router()
 router.use(verificarToken)
-router.use(enDesarrollo('reportes'))
+router.use(permitirRoles(ROLES.ADMIN, ROLES.JEFE))
+
+router.get('/', resumen)
 
 export default router
