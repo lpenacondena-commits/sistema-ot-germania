@@ -1,0 +1,483 @@
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.login-page {
+    --naranja: #e85d04;
+    --naranja-hover: #ff6a13;
+    --grafito: #1c1c1e;
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+
+    background-image: url("../assets/img/germaniaFondos.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* =====================================
+   LADO IZQUIERDO
+===================================== */
+
+.login-hero {
+    position: relative;
+    background: transparent;
+    clip-path: none;
+    padding: 0;
+}
+
+/* Ocultar elementos porque ya están
+   incluidos en la imagen de fondo */
+
+.login-hero::before,
+.login-hero::after {
+    display: none;
+}
+
+.login-hero-contenido {
+    display: none;
+}
+
+
+/* =====================================
+   LOGO
+===================================== */
+
+.logo-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+.logo-germania {
+    font-size: 4rem;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -1px;
+    color: #fff;
+}
+
+.logo-automotriz {
+    margin-top: 6px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.4em;
+    color: var(--naranja);
+}
+
+.logo-oscuro .logo-germania {
+    font-size: 2.6rem;
+    color: var(--grafito);
+}
+
+.logo-oscuro .logo-automotriz {
+    font-size: 0.85rem;
+}
+
+
+/* =====================================
+   LEMA Y BENEFICIOS
+===================================== */
+
+.login-lema {
+    margin: 28px 0 24px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.login-lema span {
+    color: var(--naranja);
+}
+
+.login-beneficios {
+    display: flex;
+    justify-content: center;
+    padding: 18px 8px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 14px;
+}
+
+.beneficio {
+    flex: 1;
+    padding: 0 14px;
+    font-size: 0.88rem;
+    line-height: 1.3;
+}
+
+.beneficio + .beneficio {
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.beneficio i {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.9rem;
+}
+
+
+/* =====================================
+   LADO DERECHO
+===================================== */
+
+.login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 32px;
+    background: transparent;
+}
+
+
+/* =====================================
+   TARJETA LOGIN
+===================================== */
+
+.tarjeta {
+    width: 100%;
+    max-width: 440px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 36px 36px 28px;
+
+    background: #fff;
+    border-radius: 22px;
+
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
+
+    animation: aparecer 0.6s ease;
+}
+
+
+/* =====================================
+   TITULO Y DESCRIPCIÓN
+===================================== */
+
+.titleLogin {
+    margin-top: 8px;
+    text-align: center;
+
+    font-size: 1.8rem;
+    color: #1c1c1e;
+}
+
+.descrip {
+    margin-top: -8px;
+    margin-bottom: 8px;
+
+    text-align: center;
+    color: #6b6b6b;
+
+    font-size: 0.95rem;
+}
+
+
+/* =====================================
+   CAMPOS DE ENTRADA
+===================================== */
+
+.campo {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.campo > i:first-child {
+    position: absolute;
+    left: 16px;
+
+    font-size: 1.15rem;
+    color: #555;
+}
+
+.nametarjet {
+    width: 100%;
+
+    padding: 15px 46px;
+
+    font: inherit;
+    color: #2b2b2b;
+
+    background: #f4f4f6;
+
+    border: 1px solid #dcdce0;
+    border-radius: 10px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.nametarjet:focus {
+    border-color: var(--naranja);
+
+    box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.18);
+}
+
+.nametarjet::placeholder {
+    color: #888;
+}
+
+
+/* =====================================
+   MOSTRAR / OCULTAR CONTRASEÑA
+===================================== */
+
+.ver-clave {
+    position: absolute;
+    right: 10px;
+
+    padding: 6px;
+
+    border: none;
+    background: transparent;
+
+    font-size: 1.15rem;
+    color: #555;
+
+    cursor: pointer;
+}
+
+.ver-clave:hover {
+    color: var(--naranja);
+}
+
+
+/* =====================================
+   OPCIONES DEL LOGIN
+===================================== */
+
+.login-opciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.recordar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    cursor: pointer;
+    color: #2b2b2b;
+}
+
+.recordar input {
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--naranja);
+}
+
+.olvido {
+    padding: 0;
+
+    border: none;
+    background: none;
+
+    color: var(--naranja);
+    font: inherit;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.olvido:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   BOTÓN INICIAR SESIÓN
+===================================== */
+
+.loginbuton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--naranja);
+    color: #fff;
+
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.loginbuton:hover:not(:disabled) {
+    background: var(--naranja-hover);
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(232, 93, 4, 0.25);
+}
+
+.loginbuton:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.loginbuton:disabled {
+    opacity: 0.85;
+    cursor: wait;
+}
+
+
+/* =====================================
+   SPINNER DE CARGA
+===================================== */
+
+.spinner {
+    width: 18px;
+    height: 18px;
+
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+
+    border-radius: 50%;
+
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================
+   MENSAJES DE ERROR
+===================================== */
+
+.error-login {
+    padding: 10px 12px;
+
+    text-align: center;
+    font-size: 0.88rem;
+
+    color: #d93025;
+    background: rgba(217, 48, 37, 0.08);
+
+    border-radius: 8px;
+}
+
+
+/* =====================================
+   PIE DE TARJETA
+===================================== */
+
+.login-pie {
+    margin-top: 4px;
+    padding-top: 14px;
+
+    text-align: center;
+    font-size: 0.8rem;
+
+    color: #8a8a8a;
+
+    border-top: 1px solid #ececec;
+}
+
+
+/* =====================================
+   ANIMACIÓN DE ENTRADA
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE - TABLETS Y CELULARES
+===================================== */
+
+@media (max-width: 900px) {
+
+    .login-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 25px;
+
+        background: #eeeef0;
+    }
+
+    .login-hero {
+        display: none;
+    }
+
+    .login-panel {
+        width: 100%;
+        padding: 0;
+    }
+
+    .tarjeta {
+        max-width: 440px;
+        padding: 32px 25px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .login-page {
+        padding: 15px;
+    }
+
+    .tarjeta {
+        padding: 28px 20px;
+        border-radius: 16px;
+    }
+
+    .titleLogin {
+        font-size: 1.6rem;
+    }
+
+    .login-opciones {
+        font-size: 0.8rem;
+    }
+}
